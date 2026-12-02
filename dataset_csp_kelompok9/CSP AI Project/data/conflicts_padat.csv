@@ -1,0 +1,9 @@
+course_a,course_b,n_shared_students
+MK1,MK2,6
+MK1,MK3,2
+MK2,MK3,3
+MK2,MK4,4
+MK3,MK5,6
+MK4,MK5,2
+MK4,MK6,2
+MK5,MK6,6

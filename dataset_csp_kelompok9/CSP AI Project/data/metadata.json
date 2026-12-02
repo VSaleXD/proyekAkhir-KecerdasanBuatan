@@ -1,0 +1,338 @@
+{
+  "seed": 2026,
+  "shared_students_range_per_conflict_pair": [
+    2,
+    6
+  ],
+  "n_courses": 6,
+  "n_rooms": 3,
+  "n_slots": 5,
+  "n_room_slot_combinations": 15,
+  "all_checks_passed": true,
+  "scenarios": {
+    "mudah": {
+      "n_students": 214,
+      "n_conflict_pairs": 3,
+      "max_clique": 2,
+      "n_valid_solutions": 304000,
+      "domain_sizes": {
+        "MK1": 15,
+        "MK2": 10,
+        "MK3": 15,
+        "MK4": 10,
+        "MK5": 5,
+        "MK6": 15
+      },
+      "checks": [
+        {
+          "check": "struktur: 6 MK, 3 ruang, 5 slot, 15 kombinasi ruang-waktu",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "kapasitas ruang berbeda-beda",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "jumlah peserta unik per MK = enrollment rancangan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ID peserta anonim berformat S####",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "konflik hasil irisan ID == desain konflik skenario",
+          "ok": true,
+          "detail": "3 pasangan konflik"
+        },
+        {
+          "check": "domain: tiap nilai memenuhi kapasitas (C3) dan maksimum 15 nilai",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "domain: tidak ada domain kosong sebelum pencarian",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ukuran klik terbesar = 2",
+          "ok": true,
+          "detail": "hasil 2"
+        },
+        {
+          "check": "solvabilitas sesuai rancangan (solvable=True)",
+          "ok": true,
+          "detail": "304000 solusi valid"
+        },
+        {
+          "check": "validator: solusi hasil pencarian dinyatakan valid",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C3",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi jadwal tidak lengkap",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "padat": {
+      "n_students": 289,
+      "n_conflict_pairs": 8,
+      "max_clique": 3,
+      "n_valid_solutions": 12360,
+      "domain_sizes": {
+        "MK1": 10,
+        "MK2": 10,
+        "MK3": 10,
+        "MK4": 5,
+        "MK5": 5,
+        "MK6": 10
+      },
+      "checks": [
+        {
+          "check": "struktur: 6 MK, 3 ruang, 5 slot, 15 kombinasi ruang-waktu",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "kapasitas ruang berbeda-beda",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "jumlah peserta unik per MK = enrollment rancangan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ID peserta anonim berformat S####",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "konflik hasil irisan ID == desain konflik skenario",
+          "ok": true,
+          "detail": "8 pasangan konflik"
+        },
+        {
+          "check": "domain: tiap nilai memenuhi kapasitas (C3) dan maksimum 15 nilai",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "domain: tidak ada domain kosong sebelum pencarian",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ukuran klik terbesar = 3",
+          "ok": true,
+          "detail": "hasil 3"
+        },
+        {
+          "check": "solvabilitas sesuai rancangan (solvable=True)",
+          "ok": true,
+          "detail": "12360 solusi valid"
+        },
+        {
+          "check": "validator: solusi hasil pencarian dinyatakan valid",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C3",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi jadwal tidak lengkap",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "konflik_tinggi": {
+      "n_students": 209,
+      "n_conflict_pairs": 13,
+      "max_clique": 5,
+      "n_valid_solutions": 8640,
+      "domain_sizes": {
+        "MK1": 15,
+        "MK2": 10,
+        "MK3": 15,
+        "MK4": 5,
+        "MK5": 5,
+        "MK6": 15
+      },
+      "checks": [
+        {
+          "check": "struktur: 6 MK, 3 ruang, 5 slot, 15 kombinasi ruang-waktu",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "kapasitas ruang berbeda-beda",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "jumlah peserta unik per MK = enrollment rancangan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ID peserta anonim berformat S####",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "konflik hasil irisan ID == desain konflik skenario",
+          "ok": true,
+          "detail": "13 pasangan konflik"
+        },
+        {
+          "check": "domain: tiap nilai memenuhi kapasitas (C3) dan maksimum 15 nilai",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "domain: tidak ada domain kosong sebelum pencarian",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ukuran klik terbesar = 5",
+          "ok": true,
+          "detail": "hasil 5"
+        },
+        {
+          "check": "solvabilitas sesuai rancangan (solvable=True)",
+          "ok": true,
+          "detail": "8640 solusi valid"
+        },
+        {
+          "check": "validator: solusi hasil pencarian dinyatakan valid",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi pelanggaran C3",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "validator: mendeteksi jadwal tidak lengkap",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "tanpa_solusi": {
+      "n_students": 225,
+      "n_conflict_pairs": 15,
+      "max_clique": 6,
+      "n_valid_solutions": 0,
+      "domain_sizes": {
+        "MK1": 15,
+        "MK2": 10,
+        "MK3": 15,
+        "MK4": 10,
+        "MK5": 5,
+        "MK6": 15
+      },
+      "checks": [
+        {
+          "check": "struktur: 6 MK, 3 ruang, 5 slot, 15 kombinasi ruang-waktu",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "kapasitas ruang berbeda-beda",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "jumlah peserta unik per MK = enrollment rancangan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ID peserta anonim berformat S####",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "konflik hasil irisan ID == desain konflik skenario",
+          "ok": true,
+          "detail": "15 pasangan konflik"
+        },
+        {
+          "check": "domain: tiap nilai memenuhi kapasitas (C3) dan maksimum 15 nilai",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "domain: tidak ada domain kosong sebelum pencarian",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ukuran klik terbesar = 6",
+          "ok": true,
+          "detail": "hasil 6"
+        },
+        {
+          "check": "solvabilitas sesuai rancangan (solvable=False)",
+          "ok": true,
+          "detail": "0 solusi valid"
+        },
+        {
+          "check": "ketiadaan solusi terbukti: klik terbesar > jumlah slot",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  }
+}

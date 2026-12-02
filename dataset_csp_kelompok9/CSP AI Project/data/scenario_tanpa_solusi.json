@@ -1,0 +1,708 @@
+{
+  "scenario": "tanpa_solusi",
+  "description": "Satu peserta mengambil keenam MK (clique 6 > 5 slot) sehingga solusi tidak ada.",
+  "seed": "2026-tanpa_solusi",
+  "rooms": [
+    {
+      "room_id": "R1",
+      "room_name": "Ruang 1",
+      "capacity": 30
+    },
+    {
+      "room_id": "R2",
+      "room_name": "Ruang 2",
+      "capacity": 50
+    },
+    {
+      "room_id": "R3",
+      "room_name": "Ruang 3",
+      "capacity": 80
+    }
+  ],
+  "timeslots": [
+    {
+      "slot_id": "T1",
+      "day": "Senin",
+      "start": "08:00",
+      "end": "09:40"
+    },
+    {
+      "slot_id": "T2",
+      "day": "Senin",
+      "start": "10:00",
+      "end": "11:40"
+    },
+    {
+      "slot_id": "T3",
+      "day": "Senin",
+      "start": "13:00",
+      "end": "14:40"
+    },
+    {
+      "slot_id": "T4",
+      "day": "Selasa",
+      "start": "08:00",
+      "end": "09:40"
+    },
+    {
+      "slot_id": "T5",
+      "day": "Selasa",
+      "start": "10:00",
+      "end": "11:40"
+    }
+  ],
+  "courses": [
+    {
+      "course_id": "MK1",
+      "course_name": "Sistem Informasi",
+      "enrollment": 25
+    },
+    {
+      "course_id": "MK2",
+      "course_name": "Kecerdasan Buatan",
+      "enrollment": 40
+    },
+    {
+      "course_id": "MK3",
+      "course_name": "Analisis Algoritma",
+      "enrollment": 28
+    },
+    {
+      "course_id": "MK4",
+      "course_name": "Komunikasi Data dan Jaringan Komputer",
+      "enrollment": 45
+    },
+    {
+      "course_id": "MK5",
+      "course_name": "Sistem Operasi",
+      "enrollment": 70
+    },
+    {
+      "course_id": "MK6",
+      "course_name": "Keamanan Informasi",
+      "enrollment": 22
+    }
+  ],
+  "students": {
+    "MK1": [
+      "S0382",
+      "S0886",
+      "S1183",
+      "S1768",
+      "S1808",
+      "S2132",
+      "S2341",
+      "S2655",
+      "S2954",
+      "S3194",
+      "S3498",
+      "S3700",
+      "S3880",
+      "S4491",
+      "S4625",
+      "S5401",
+      "S5603",
+      "S6140",
+      "S6296",
+      "S6340",
+      "S7697",
+      "S7834",
+      "S8387",
+      "S8689",
+      "S8764"
+    ],
+    "MK2": [
+      "S0242",
+      "S0289",
+      "S0412",
+      "S0574",
+      "S0674",
+      "S0798",
+      "S0835",
+      "S0913",
+      "S0978",
+      "S1577",
+      "S2493",
+      "S2651",
+      "S2713",
+      "S2765",
+      "S2923",
+      "S3019",
+      "S3318",
+      "S3500",
+      "S3788",
+      "S4163",
+      "S4340",
+      "S4389",
+      "S4491",
+      "S4863",
+      "S4875",
+      "S5051",
+      "S5437",
+      "S5624",
+      "S5643",
+      "S5768",
+      "S6174",
+      "S6488",
+      "S7368",
+      "S7388",
+      "S7512",
+      "S7733",
+      "S8953",
+      "S9250",
+      "S9586",
+      "S9881"
+    ],
+    "MK3": [
+      "S0018",
+      "S0496",
+      "S0591",
+      "S0817",
+      "S1041",
+      "S1268",
+      "S1356",
+      "S2673",
+      "S3474",
+      "S3569",
+      "S3622",
+      "S3821",
+      "S3928",
+      "S4292",
+      "S4491",
+      "S4632",
+      "S4861",
+      "S4991",
+      "S5006",
+      "S5206",
+      "S5220",
+      "S5349",
+      "S5674",
+      "S5951",
+      "S6003",
+      "S6638",
+      "S6973",
+      "S9619"
+    ],
+    "MK4": [
+      "S0420",
+      "S0427",
+      "S0628",
+      "S0820",
+      "S1071",
+      "S1536",
+      "S2057",
+      "S2838",
+      "S2844",
+      "S2977",
+      "S3179",
+      "S3355",
+      "S3963",
+      "S4092",
+      "S4136",
+      "S4241",
+      "S4263",
+      "S4367",
+      "S4372",
+      "S4491",
+      "S4548",
+      "S4694",
+      "S5780",
+      "S5969",
+      "S6153",
+      "S6519",
+      "S6702",
+      "S7008",
+      "S7497",
+      "S7587",
+      "S7636",
+      "S7689",
+      "S7710",
+      "S7996",
+      "S8060",
+      "S8152",
+      "S8231",
+      "S8323",
+      "S8650",
+      "S8829",
+      "S8845",
+      "S8860",
+      "S9024",
+      "S9410",
+      "S9631"
+    ],
+    "MK5": [
+      "S0131",
+      "S0239",
+      "S0286",
+      "S0400",
+      "S0487",
+      "S0502",
+      "S0525",
+      "S0601",
+      "S0646",
+      "S0810",
+      "S1115",
+      "S1125",
+      "S1608",
+      "S1771",
+      "S2196",
+      "S2352",
+      "S2606",
+      "S2728",
+      "S2877",
+      "S3095",
+      "S3118",
+      "S3298",
+      "S3302",
+      "S3553",
+      "S3642",
+      "S3714",
+      "S4069",
+      "S4304",
+      "S4314",
+      "S4316",
+      "S4405",
+      "S4430",
+      "S4491",
+      "S4710",
+      "S4801",
+      "S4885",
+      "S4916",
+      "S4929",
+      "S4981",
+      "S5281",
+      "S5552",
+      "S6098",
+      "S6125",
+      "S6333",
+      "S6514",
+      "S6705",
+      "S7003",
+      "S7067",
+      "S7094",
+      "S7178",
+      "S7229",
+      "S7519",
+      "S7819",
+      "S8020",
+      "S8055",
+      "S8110",
+      "S8259",
+      "S8631",
+      "S8654",
+      "S8708",
+      "S8723",
+      "S8827",
+      "S8943",
+      "S9016",
+      "S9246",
+      "S9453",
+      "S9473",
+      "S9671",
+      "S9681",
+      "S9887"
+    ],
+    "MK6": [
+      "S0017",
+      "S0637",
+      "S1256",
+      "S2490",
+      "S3707",
+      "S3758",
+      "S4393",
+      "S4473",
+      "S4491",
+      "S5279",
+      "S6235",
+      "S6907",
+      "S7590",
+      "S8126",
+      "S8229",
+      "S8441",
+      "S8485",
+      "S8503",
+      "S8853",
+      "S8978",
+      "S9357",
+      "S9374"
+    ]
+  },
+  "conflicts": [
+    {
+      "course_a": "MK1",
+      "course_b": "MK2",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK1",
+      "course_b": "MK3",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK1",
+      "course_b": "MK4",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK1",
+      "course_b": "MK5",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK1",
+      "course_b": "MK6",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK2",
+      "course_b": "MK3",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK2",
+      "course_b": "MK4",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK2",
+      "course_b": "MK5",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK2",
+      "course_b": "MK6",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK3",
+      "course_b": "MK4",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK3",
+      "course_b": "MK5",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK3",
+      "course_b": "MK6",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK4",
+      "course_b": "MK5",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK4",
+      "course_b": "MK6",
+      "n_shared_students": 1
+    },
+    {
+      "course_a": "MK5",
+      "course_b": "MK6",
+      "n_shared_students": 1
+    }
+  ],
+  "domains": {
+    "MK1": [
+      [
+        "R1",
+        "T1"
+      ],
+      [
+        "R1",
+        "T2"
+      ],
+      [
+        "R1",
+        "T3"
+      ],
+      [
+        "R1",
+        "T4"
+      ],
+      [
+        "R1",
+        "T5"
+      ],
+      [
+        "R2",
+        "T1"
+      ],
+      [
+        "R2",
+        "T2"
+      ],
+      [
+        "R2",
+        "T3"
+      ],
+      [
+        "R2",
+        "T4"
+      ],
+      [
+        "R2",
+        "T5"
+      ],
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ],
+    "MK2": [
+      [
+        "R2",
+        "T1"
+      ],
+      [
+        "R2",
+        "T2"
+      ],
+      [
+        "R2",
+        "T3"
+      ],
+      [
+        "R2",
+        "T4"
+      ],
+      [
+        "R2",
+        "T5"
+      ],
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ],
+    "MK3": [
+      [
+        "R1",
+        "T1"
+      ],
+      [
+        "R1",
+        "T2"
+      ],
+      [
+        "R1",
+        "T3"
+      ],
+      [
+        "R1",
+        "T4"
+      ],
+      [
+        "R1",
+        "T5"
+      ],
+      [
+        "R2",
+        "T1"
+      ],
+      [
+        "R2",
+        "T2"
+      ],
+      [
+        "R2",
+        "T3"
+      ],
+      [
+        "R2",
+        "T4"
+      ],
+      [
+        "R2",
+        "T5"
+      ],
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ],
+    "MK4": [
+      [
+        "R2",
+        "T1"
+      ],
+      [
+        "R2",
+        "T2"
+      ],
+      [
+        "R2",
+        "T3"
+      ],
+      [
+        "R2",
+        "T4"
+      ],
+      [
+        "R2",
+        "T5"
+      ],
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ],
+    "MK5": [
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ],
+    "MK6": [
+      [
+        "R1",
+        "T1"
+      ],
+      [
+        "R1",
+        "T2"
+      ],
+      [
+        "R1",
+        "T3"
+      ],
+      [
+        "R1",
+        "T4"
+      ],
+      [
+        "R1",
+        "T5"
+      ],
+      [
+        "R2",
+        "T1"
+      ],
+      [
+        "R2",
+        "T2"
+      ],
+      [
+        "R2",
+        "T3"
+      ],
+      [
+        "R2",
+        "T4"
+      ],
+      [
+        "R2",
+        "T5"
+      ],
+      [
+        "R3",
+        "T1"
+      ],
+      [
+        "R3",
+        "T2"
+      ],
+      [
+        "R3",
+        "T3"
+      ],
+      [
+        "R3",
+        "T4"
+      ],
+      [
+        "R3",
+        "T5"
+      ]
+    ]
+  },
+  "constraints": {
+    "C1": "untuk i != j, (ruang_i, slot_i) != (ruang_j, slot_j)",
+    "C2": "jika peserta MKi dan MKj beririsan, maka slot_i != slot_j",
+    "C3": "kapasitas ruang MKi >= jumlah peserta MKi (unary, dijamin domain)",
+    "solusi": "penugasan LENGKAP (semua MK terjadwal) yang memenuhi C1-C3"
+  },
+  "expected_solvable": false
+}
