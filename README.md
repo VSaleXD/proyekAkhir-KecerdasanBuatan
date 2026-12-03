@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/csp.png" alt="Ilustrasi Constraint Satisfaction Problem" width="280">
+  <img src="assets/CSP.png" alt="Ilustrasi Constraint Satisfaction Problem" width="280">
 </p>
 
 # Penjadwalan Otomatis Menggunakan CSP
