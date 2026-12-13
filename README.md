@@ -36,3 +36,21 @@ dan membaca berkas skenario yang disertakan di folder dataset.
 Solver membandingkan urutan variabel tetap dengan MRV. Hasilnya diperiksa
 kembali terhadap hard constraints; jumlah assignment, backtrack, dan waktu
 eksekusi dicatat untuk setiap skenario.
+
+## Data dan cara membuat ulang
+
+Data bersifat sintetis (seed 2026), bukan jadwal resmi IPB University, dan hanya
+digunakan untuk tujuan akademik. Ada empat skenario: `mudah`, `padat`,
+`konflik_tinggi`, dan `tanpa_solusi`.
+
+Berkas data tersedia di `dataset_csp_kelompok9/CSP AI Project/data/`. Untuk
+membuatnya ulang, jalankan:
+
+```bash
+cd "dataset_csp_kelompok9/CSP AI Project"
+python generate_dataset.py
+```
+
+## Referensi
+
+- AIMA Python, CSP: https://aimacode.github.io/aima-python/csp.html
