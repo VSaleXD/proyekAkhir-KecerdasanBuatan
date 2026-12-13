@@ -51,9 +51,13 @@ SCENARIOS = {
         "mode": "pairs", "expect_solvable": True, "expect_clique": 3,
     },
     "konflik_tinggi": {
-        "description": "Banyak pasangan MK berbagi peserta; lima MK membentuk clique (klik terbesar = 5).",
-        "enrollment": {"MK1": 28, "MK2": 48, "MK3": 30, "MK4": 55, "MK5": 72, "MK6": 29},
-        "edges": clique5 + [("MK2", "MK6"), ("MK4", "MK6"), ("MK5", "MK6")],
+        "description": "Lima MK membentuk clique (klik terbesar = 5) dan MK5 (55 peserta) hanya muat di R3; "
+                       "urutan memicu backtracking, solusi tetap ada.",
+        "enrollment": {"MK1": 48, "MK2": 48, "MK3": 48, "MK4": 30, "MK5": 55, "MK6": 30},
+        "edges": [("MK1", "MK3"), ("MK1", "MK4"), ("MK1", "MK5"), ("MK1", "MK6"),
+                  ("MK2", "MK4"), ("MK2", "MK5"), ("MK2", "MK6"),
+                  ("MK3", "MK4"), ("MK3", "MK5"), ("MK3", "MK6"),
+                  ("MK4", "MK5"), ("MK4", "MK6"), ("MK5", "MK6")],
         "mode": "pairs", "expect_solvable": True, "expect_clique": 5,
     },
     "tanpa_solusi": {
@@ -61,6 +65,14 @@ SCENARIOS = {
         "enrollment": {"MK1": 25, "MK2": 40, "MK3": 28, "MK4": 45, "MK5": 70, "MK6": 22},
         "edges": all_pairs,
         "mode": "universal", "expect_solvable": False, "expect_clique": 6,
+    },
+    "tanpa_solusi_ruang": {
+        "description": "Klik terbesar 5 (= jumlah slot) dan hanya 2 MK butuh R3, tetapi kombinasi C2+C3+C1 "
+                       "membuat solusi mustahil: MK6 terpaksa sekelas slot dengan MK5, keduanya hanya muat di R3.",
+        "enrollment": {"MK1": 45, "MK2": 48, "MK3": 30, "MK4": 40, "MK5": 72, "MK6": 65},
+        "edges": clique5 + [("MK1", "MK6"), ("MK2", "MK6"), ("MK3", "MK6"), ("MK4", "MK6")],
+        "mode": "pairs", "expect_solvable": False, "expect_clique": 5,
+        "cause": "ruang",
     },
 }
 
@@ -168,7 +180,7 @@ def verify(spec, sc):
     n_sol, first = solve_all(sc)
     add(f"solvabilitas sesuai rancangan (solvable={spec['expect_solvable']})",
         (n_sol > 0) == spec["expect_solvable"], f"{n_sol} solusi valid")
-    if not spec["expect_solvable"]:
+    if not spec["expect_solvable"] and spec.get("cause") != "ruang":
         add("ketiadaan solusi terbukti: klik terbesar > jumlah slot",
             clique > len(sc["timeslots"]))
 
@@ -350,4 +362,3 @@ Satu sesi per MK; constraint dosen tidak dimodelkan; kesimpulan terbatas pada in
 
 if __name__ == "__main__":
     main()
-

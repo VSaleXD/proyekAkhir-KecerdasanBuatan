@@ -183,15 +183,15 @@
       ]
     },
     "konflik_tinggi": {
-      "n_students": 209,
+      "n_students": 206,
       "n_conflict_pairs": 13,
       "max_clique": 5,
       "n_valid_solutions": 8640,
       "domain_sizes": {
-        "MK1": 15,
+        "MK1": 10,
         "MK2": 10,
-        "MK3": 15,
-        "MK4": 5,
+        "MK3": 10,
+        "MK4": 15,
         "MK5": 5,
         "MK6": 15
       },
@@ -331,6 +331,67 @@
           "check": "ketiadaan solusi terbukti: klik terbesar > jumlah slot",
           "ok": true,
           "detail": ""
+        }
+      ]
+    },
+    "tanpa_solusi_ruang": {
+      "n_students": 246,
+      "n_conflict_pairs": 14,
+      "max_clique": 5,
+      "n_valid_solutions": 0,
+      "domain_sizes": {
+        "MK1": 10,
+        "MK2": 10,
+        "MK3": 15,
+        "MK4": 10,
+        "MK5": 5,
+        "MK6": 5
+      },
+      "checks": [
+        {
+          "check": "struktur: 6 MK, 3 ruang, 5 slot, 15 kombinasi ruang-waktu",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "kapasitas ruang berbeda-beda",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "jumlah peserta unik per MK = enrollment rancangan",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ID peserta anonim berformat S####",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "konflik hasil irisan ID == desain konflik skenario",
+          "ok": true,
+          "detail": "14 pasangan konflik"
+        },
+        {
+          "check": "domain: tiap nilai memenuhi kapasitas (C3) dan maksimum 15 nilai",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "domain: tidak ada domain kosong sebelum pencarian",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ukuran klik terbesar = 5",
+          "ok": true,
+          "detail": "hasil 5"
+        },
+        {
+          "check": "solvabilitas sesuai rancangan (solvable=False)",
+          "ok": true,
+          "detail": "0 solusi valid"
         }
       ]
     }

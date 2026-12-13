@@ -32,8 +32,9 @@
 |---|---|---|---|---|
 | mudah | 214 | 3 | 2 | 304000 |
 | padat | 289 | 8 | 3 | 12360 |
-| konflik_tinggi | 209 | 13 | 5 | 8640 |
+| konflik_tinggi | 206 | 13 | 5 | 8640 |
 | tanpa_solusi | 225 | 15 | 6 | 0 |
+| tanpa_solusi_ruang | 246 | 14 | 5 | 0 |
 
 Skenario `tanpa_solusi`: satu peserta mengambil keenam MK, sehingga 6 MK harus berada di slot
 berbeda padahal hanya ada 5 slot (klik 6 > 5 slot), jadi solusi mustahil.
