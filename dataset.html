@@ -132,7 +132,7 @@
   <section id="csv-viewer">
     <div class="top-bar">
       <div class="title-group">
-        <h3>DATASET INPUT (CSV)</h3>
+        <h3>DATASET</h3>
         <span id="csv-info">Memuat data...</span>
       </div>
 
@@ -152,7 +152,6 @@
           <option value="enrollment">enrollment_*.csv (Data Mahasiswa)</option>
         </select>
 
-        <a href="hasil_visualisasi_csp.html" class="back-btn">Simulasi CSP &rarr;</a>
       </div>
     </div>
 
@@ -202,7 +201,7 @@
           `;
         }).join('');
 
-        csvInfo.textContent = `File: ${ft}_${tc}.csv (${rows.length} baris data)`;
+        csvInfo.textContent = `(${rows.length} baris data)`;
       } catch (err) {
         csvThead.innerHTML = '';
         csvTbody.innerHTML = `<tr><td style="padding: 14px; color: #f87171;">${err.message}. Pastikan dibuka lewat GitHub Pages atau Live Server.</td></tr>`;
