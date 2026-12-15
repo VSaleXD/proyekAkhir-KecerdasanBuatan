@@ -22,11 +22,23 @@ Values (MRV)**.
 
 ```text
 proyekAkhir/
-├── assets/                    
+├── assets/
+│   └── CSP.png
 ├── dataset_csp_kelompok9/
-│   ├── generate_dataset.py     # pembangkit dataset sintetis
+│   ├── data/                   # skenario, domain, konflik, dan metadata (CSV/JSON)
 │   ├── csp_data.py             # fungsi bantu data dan validator
-│   └── data/                   # berkas skenario (CSV dan JSON)
+│   └── generate_dataset.py     # pembangkit dataset sintetis
+├── docs/                       # dokumen pendukung proyek
+│   ├── Log_Kontribusi.pdf
+│   ├── PPT FINAL PROJEK AI.pptx
+│   └── PROYEK AKHIR AI_KELOMPOK 9 P1.pdf
+├── dokumentasi/                # tabel dan grafik hasil eksperimen
+│   ├── Gambar_6.1_Perbandingan_assignment.png
+│   ├── Gambar_6.2_Median_waktu_eksekusi.png
+│   ├── README.txt
+│   └── Tabel_*.csv
+├── dataset.html
+├── hasil_visualisasi_csp.html  # visualisasi interaktif mandiri
 ├── otomatisPenjadwalan.ipynb   # notebook utama
 └── README.md
 ```
