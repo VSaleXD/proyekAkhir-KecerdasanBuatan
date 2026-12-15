@@ -1,0 +1,110 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+  </style>
+<!-- ========================================================= -->
+<!-- SECTION: DATA VIEWER (SPREADSHEET CSV INTERAKTIF)         -->
+<!-- ========================================================= -->
+<section id="csv-viewer" style="margin-top: 32px; background: #0d130f; border: 1px solid #263829; border-radius: 8px; padding: 18px; font-family: monospace; color: #e2e8f0;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+    <div>
+      <h3 style="color: #a3e635; margin: 0; font-size: 16px; letter-spacing: 0.5px;">DATASET INPUT (CSV)</h3>
+      <span id="csv-info" style="font-size: 12px; color: #94a3b8;">Memuat data...</span>
+    </div>
+
+    <!-- Pemilih Skenario & Jenis File CSV -->
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <select id="select-testcase" style="background: #162219; color: #a3e635; border: 1px solid #3f6212; padding: 6px 10px; border-radius: 5px; font-family: monospace; cursor: pointer;">
+        <option value="mudah">Testcase: Mudah</option>
+        <option value="padat">Testcase: Padat</option>
+        <option value="konflik_tinggi">Testcase: Konflik Tinggi</option>
+        <option value="tanpa_solusi">Testcase: Tanpa Solusi (Peserta)</option>
+        <option value="tanpa_solusi_ruang">Testcase: Tanpa Solusi (Ruang)</option>
+      </select>
+
+      <select id="select-filetype" style="background: #162219; color: #ffffff; border: 1px solid #263829; padding: 6px 10px; border-radius: 5px; font-family: monospace; cursor: pointer;">
+        <option value="conflicts">conflicts_*.csv (Bentrok Peserta)</option>
+        <option value="courses">courses_*.csv (Daftar MK)</option>
+        <option value="domains">domains_*.csv (Domain Ruang & Slot)</option>
+        <option value="enrollment">enrollment_*.csv (Data Mahasiswa)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Wadah Tabel Spreadsheet -->
+  <div style="max-height: 280px; overflow: auto; border: 1px solid #263829; border-radius: 6px;">
+    <table id="csv-table" style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <thead id="csv-thead" style="background: #162219; color: #a3e635; position: sticky; top: 0;"></thead>
+      <tbody id="csv-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  const tcSelect = document.getElementById('select-testcase');
+  const ftSelect = document.getElementById('select-filetype');
+  const csvThead = document.getElementById('csv-thead');
+  const csvTbody = document.getElementById('csv-tbody');
+  const csvInfo  = document.getElementById('csv-info');
+
+  async function loadCsvTable() {
+    const tc = tcSelect.value;
+    const ft = ftSelect.value;
+    // Path relatif sesuai struktur folder di repo GitHub kamu
+    const filePath = `dataset_csp_kelompok9/data/${ft}_${tc}.csv`;
+
+    try {
+      const response = await fetch(filePath);
+      if (!response.ok) throw new Error(`File ${filePath} tidak ditemukan`);
+      
+      const text = await response.text();
+      const lines = text.trim().split(/\r?\n/);
+      const headers = lines[0].split(',');
+      const rows = lines.slice(1);
+
+      // Render Header Spreadsheet (ditambah nomor baris)
+      csvThead.innerHTML = `
+        <tr>
+          <th style="padding: 8px 12px; border-bottom: 1px solid #263829; width: 45px; color: #64748b;">#</th>
+          ${headers.map(h => `<th style="padding: 8px 12px; border-bottom: 1px solid #263829;">${h}</th>`).join('')}
+        </tr>
+      `;
+
+      // Render Isi Baris Spreadsheet
+      csvTbody.innerHTML = rows.map((row, idx) => {
+        const cols = row.split(',');
+        const bg = idx % 2 === 0 ? '#0d130f' : '#111914';
+        return `
+          <tr style="background: ${bg}; border-bottom: 1px solid #1e2923;">
+            <td style="padding: 6px 12px; color: #64748b;">${idx + 1}</td>
+            ${cols.map(c => `<td style="padding: 6px 12px;">${c}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      csvInfo.textContent = `File: ${ft}_${tc}.csv (${rows.length} baris data)`;
+    } catch (err) {
+      csvThead.innerHTML = '';
+      csvTbody.innerHTML = `<tr><td style="padding: 12px; color: #f87171;">${err.message}. Pastikan dibuka lewat GitHub Pages atau Live Server.</td></tr>`;
+      csvInfo.textContent = 'Gagal memuat file';
+    }
+  }
+
+  tcSelect.addEventListener('change', loadCsvTable);
+  ftSelect.addEventListener('change', loadCsvTable);
+  loadCsvTable();
+</script>
+</style>
+</head>
