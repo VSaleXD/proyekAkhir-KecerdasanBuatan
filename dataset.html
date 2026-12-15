@@ -201,7 +201,7 @@
           `;
         }).join('');
 
-        csvInfo.textContent = `(${rows.length} baris data)`;
+        csvInfo.textContent = `${rows.length} baris data`;
       } catch (err) {
         csvThead.innerHTML = '';
         csvTbody.innerHTML = `<tr><td style="padding: 14px; color: #f87171;">${err.message}. Pastikan dibuka lewat GitHub Pages atau Live Server.</td></tr>`;
