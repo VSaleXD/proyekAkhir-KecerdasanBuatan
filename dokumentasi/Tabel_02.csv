@@ -1,0 +1,11 @@
+﻿Skenario,Strategi,Solusi,Node,Assignment,Backtrack
+Mudah,Tetap,Ya,7,6,0
+Mudah,MRV,Ya,7,6,0
+Padat,Tetap,Ya,7,6,0
+Padat,MRV,Ya,7,6,0
+Konflik tinggi,Tetap,Ya,46,45,39
+Konflik tinggi,MRV,Ya,15,14,8
+Tanpa solusi,Tetap,Tidak,9.856,9.855,9.855
+Tanpa solusi,MRV,Tidak,6.046,6.045,6.045
+Tanpa solusi ruang,Tetap,Tidak,6.571,6.570,6.570
+Tanpa solusi ruang,MRV,Tidak,1.586,1.585,1.585

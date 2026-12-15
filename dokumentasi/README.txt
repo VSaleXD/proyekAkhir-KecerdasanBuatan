@@ -1,0 +1,1 @@
+Sumber: Bab_VI_Hasil_dan_Pembahasan.docx. Dua PNG diekstrak langsung tanpa perubahan. Sepuluh CSV merupakan salinan tabel menurut urutan kemunculan, bukan data mentah benchmark. Dokumen tidak memiliki bab Lampiran tersendiri.

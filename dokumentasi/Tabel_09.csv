@@ -1,0 +1,11 @@
+﻿Skenario,Strategi,Median (ms),Q1 (ms),Q3 (ms),µs/node
+Mudah,Tetap,"0,039","0,037","0,046","5,561"
+Mudah,MRV,"0,143","0,138","0,162","20,378"
+Padat,Tetap,"0,031","0,030","0,035","4,489"
+Padat,MRV,"0,118","0,103","0,173","16,812"
+Konflik tinggi,Tetap,"0,327","0,315","0,463","7,116"
+Konflik tinggi,MRV,"0,338","0,318","0,440","22,526"
+Tanpa solusi,Tetap,"93,769","89,380","103,790","9,514"
+Tanpa solusi,MRV,"177,893","172,013","182,762","29,423"
+Tanpa solusi ruang,Tetap,"31,811","30,042","34,183","4,841"
+Tanpa solusi ruang,MRV,"44,408","40,969","47,920","28,000"

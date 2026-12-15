@@ -1,0 +1,6 @@
+﻿Kasus,C1,C2,C3,Hilang,Valid
+Jadwal asli,0,0,0,0,Ya
+C1,1,0,0,0,Tidak
+C2,0,1,0,0,Tidak
+C3,0,0,1,0,Tidak
+Tidak lengkap,0,0,0,1,Tidak
