@@ -22,7 +22,7 @@ Values (MRV)**.
 
 ```text
 proyekAkhir/
-├── assets/                     # gambar untuk README
+├── assets/                    
 ├── dataset_csp_kelompok9/
 │   ├── generate_dataset.py     # pembangkit dataset sintetis
 │   ├── csp_data.py             # fungsi bantu data dan validator
@@ -38,31 +38,23 @@ semua sel dari atas ke bawah. Notebook mencari folder `dataset_csp_kelompok9/dat
 secara otomatis dari folder kerja ke atas, sehingga path tidak perlu diatur manual.
 
 Solver dan validator hanya memakai pustaka standar Python. Simulasi di bagian
-akhir memakai `IPython.display` (sudah tersedia di Jupyter dan VS Code) dan
-memuat font dari Google Fonts; tanpa koneksi internet, simulasi tetap berjalan
-dengan font cadangan.
+akhir memakai `IPython.display` (sudah tersedia di Jupyter dan VS Code); tanpa koneksi internet, simulasi tetap berjalan
 
 ## Model CSP
 
-Formulasi ditulis sebagai ⟨X, D, C⟩.
+Formulasi CSP ditulis sebagai ⟨X, D, C⟩.
 
-- **Variabel:** satu variabel untuk setiap mata kuliah (`MK1`–`MK6`), bernilai
-  pasangan `(ruang, slot)`.
-- **Domain:** pasangan ruang dan slot waktu yang memenuhi kapasitas kelas.
-- **C1 (bentrok ruang):** dua mata kuliah tidak boleh memakai ruang dan slot yang sama.
-- **C2 (bentrok peserta):** dua mata kuliah dengan peserta bersama tidak boleh
-  berlangsung di slot waktu yang sama.
-- **C3 (kapasitas):** kapasitas ruang harus cukup untuk seluruh peserta mata kuliah.
-  C3 sudah dijamin oleh penyaringan domain dan tetap diperiksa ulang oleh validator.
+- **Variabel:** `X = {MK1, MK2, MK3, MK4, MK5, MK6}` dengan `Xᵢ = (ruang(i), slot(i))`, yaitu jadwal mata kuliah MKᵢ.
+- **Domain:** setiap nilai adalah pasangan ruang dan slot waktu yang memenuhi kapasitas ruang: `D(i) = {(r, t) | kapasitas(r) ≥ peserta(i)}`.
+- **C1 (bentrok ruang):** `∀ i ≠ j, (ruang(i), slot(i)) ≠ (ruang(j), slot(j))`. Dua mata kuliah yang berbeda tidak boleh menempati ruang yang sama pada slot waktu yang sama.
+- **C2 (bentrok peserta):** `∀ i ≠ j, P(i) ∩ P(j) ≠ ∅ ⇒ slot(i) ≠ slot(j)`. Dua mata kuliah yang memiliki peserta bersama harus berada pada slot waktu berbeda.
+- **C3 (kapasitas):** `∀ i, kapasitas(ruang(i)) ≥ peserta(i)`. Ruang harus cukup untuk seluruh peserta. Ini *unary constraint* yang sudah dijamin oleh `D(i)` dan tetap diperiksa ulang oleh validator.
 
-Solver membandingkan urutan variabel tetap dengan MRV. Hasilnya diperiksa
-kembali terhadap hard constraints; jumlah node, assignment, backtrack, dan waktu
-eksekusi dicatat untuk setiap skenario. Forward checking tidak digunakan.
+Notebook membandingkan backtracking dengan urutan mata kuliah tetap dan backtracking dengan **Minimum Remaining Values (MRV)**, yaitu memilih variabel belum terjadwal yang saat itu memiliki nilai legal paling sedikit. Forward checking tidak digunakan.
 
 ## Data dan cara membuat ulang
 
-Data bersifat sintetis (seed 2026), bukan jadwal resmi IPB University, dan hanya
-digunakan untuk tujuan akademik. Ada lima skenario:
+Ada lima skenario:
 
 | Skenario | Solusi | Keterangan |
 |---|---|---|
@@ -81,13 +73,11 @@ cd dataset_csp_kelompok9
 python generate_dataset.py
 ```
 
-Perintah ini menimpa isi folder `data` dengan hasil yang identik karena seed tetap.
-
 ## Simulasi
 
 Bagian akhir notebook berisi simulasi graf konflik dan jalur backtracking untuk
 kelima skenario dan kedua strategi. Simulasi menampilkan langkah pencarian satu
-per satu, tabel jadwal ruang × slot, dan counter backtrack.
+per satu dan tabel jadwal ruang × slot
 
 ## Referensi
 
